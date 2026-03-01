@@ -1,0 +1,13 @@
+.Title{
+    display: inline;
+    margin: 0.2em;
+}
+.Title:hover{
+    cursor: pointer;
+}
+.Header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding:1em;
+}

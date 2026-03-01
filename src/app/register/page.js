@@ -1,0 +1,60 @@
+"use client"
+import React from "react";
+import { useState } from "react";
+import style from "./page.module.css"
+import AddressInput from "@/components/AddressInput/AddressInput";
+import CertificateList from "@/components/CertificateList/CertificateList";
+import ProjectEntryList from "@/components/ProjectEntryList/ProjectEntryList";
+import WorkEntryList from "@/components/WorkEntryList/WorkEntryList";
+export default  function Register(){
+    const today = new Date().toISOString().split("T")[0]
+    const [info,SetInfo]=useState({})
+    const [Address,SetAddress]=useState({})
+    const [Certificates,SetCertificates]=useState([])
+    const [Projects,SetProjects]=useState([])
+    const [Work,SetWork]=useState([])
+    const SubmitUserData=()=>{
+
+    }
+    return <form onSubmit={SubmitUserData} className={style.Form}>
+        <h1 className={style.Title}>Register new account</h1>
+        <div className={style.InputForm}>
+            <h2 className={style.Title}>Personal Information</h2>
+            <label htmlFor="fName">* First Name:</label>
+            <input type="text" id="fName" required></input>
+            <label htmlFor="lName">* Last Name:</label>
+            <input type="text" id="lName" required></input>
+            <label htmlFor="prefName">Preferred Name:</label>
+            <input type="text" id="prefName"></input>
+            <label htmlFor="DOB">* Date of birth:</label>
+            <input type="date" id="DOB" max={today} required></input>
+            <label htmlFor="gender">* Gender:</label>
+            <select id="gender" required>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+                <option value="N/A">Prefer not to say</option>
+            </select>
+            <AddressInput onSubmit={SetAddress}></AddressInput>
+            <h2 className={style.Title}>Experience</h2>
+            <label htmlFor="ExpLevel">* Experience level:</label>
+            <select id="ExpLevel" required>
+                <option value="Junior">Junior</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Senior">Senior</option>
+            </select>
+            <h3 className={style.Title}>Certificates</h3>
+            <CertificateList OnSubmit={SetCertificates}></CertificateList>
+            <h3 className={style.Title}>Projects</h3>
+            <ProjectEntryList OnSubmit={SetProjects}></ProjectEntryList>
+            <h3 className={style.Title}>Work History</h3>
+            <WorkEntryList OnSubmit={SetWork}></WorkEntryList>
+            <label htmlFor="reloc">* Willing to relocate?:</label>
+            <select id="reloc" required>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+            <button type="submit">Submit</button>
+        </div>
+    </form>
+}

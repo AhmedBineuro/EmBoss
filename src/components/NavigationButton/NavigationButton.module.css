@@ -1,0 +1,11 @@
+.NavButton{
+    margin: 0.2em;
+    padding:0.5em;
+    border-radius: 0.2em;
+    font-size: 1.5em;
+    transition: background-color ease-in-out 0.2s;
+}
+.NavButton:hover{
+    background-color: rgb(63, 63, 63);
+    margin: 0.2em;
+}

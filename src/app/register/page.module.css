@@ -1,0 +1,17 @@
+.InputForm{
+    padding: 1em;
+}
+.InputForm input{
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+    display: block;
+}
+.InputForm button{
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+    display: block;
+}
+.Title{
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+}
