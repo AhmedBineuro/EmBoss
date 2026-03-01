@@ -6,6 +6,20 @@
     margin-bottom: 0.5em;
     display: block;
 }
+.InputForm input{
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+}
+.InputForm select{
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+}
+.InputForm label{
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+    margin-right: 0.5em;
+    display: inline;
+}
 .InputForm button{
     margin-top: 0.5em;
     margin-bottom: 0.5em;

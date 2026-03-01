@@ -1,6 +1,6 @@
 "use client"
 import React from "react";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import style from "./page.module.css"
 import AddressInput from "@/components/AddressInput/AddressInput";
 import CertificateList from "@/components/CertificateList/CertificateList";
@@ -13,6 +13,7 @@ export default  function Register(){
     const [Certificates,SetCertificates]=useState([])
     const [Projects,SetProjects]=useState([])
     const [Work,SetWork]=useState([])
+    useRef
     const SubmitUserData=()=>{
 
     }
@@ -21,15 +22,15 @@ export default  function Register(){
         <div className={style.InputForm}>
             <h2 className={style.Title}>Personal Information</h2>
             <label htmlFor="fName">* First Name:</label>
-            <input type="text" id="fName" required></input>
+            <input name="firstName" type="text" id="fName" required></input>
             <label htmlFor="lName">* Last Name:</label>
-            <input type="text" id="lName" required></input>
+            <input name="lastName" type="text" id="lName" required></input>
             <label htmlFor="prefName">Preferred Name:</label>
-            <input type="text" id="prefName"></input>
+            <input name="preferredName" type="text" id="prefName"></input>
             <label htmlFor="DOB">* Date of birth:</label>
-            <input type="date" id="DOB" max={today} required></input>
+            <input name="dob" type="date" id="DOB" max={today} required></input>
             <label htmlFor="gender">* Gender:</label>
-            <select id="gender" required>
+            <select name="gender" id="gender" required>
                 <option value="Male">Male</option>
                 <option value="Female">Female</option>
                 <option value="Other">Other</option>
@@ -38,7 +39,7 @@ export default  function Register(){
             <AddressInput onSubmit={SetAddress}></AddressInput>
             <h2 className={style.Title}>Experience</h2>
             <label htmlFor="ExpLevel">* Experience level:</label>
-            <select id="ExpLevel" required>
+            <select name="explvl" id="ExpLevel" required>
                 <option value="Junior">Junior</option>
                 <option value="Intermediate">Intermediate</option>
                 <option value="Senior">Senior</option>
@@ -50,10 +51,17 @@ export default  function Register(){
             <h3 className={style.Title}>Work History</h3>
             <WorkEntryList OnSubmit={SetWork}></WorkEntryList>
             <label htmlFor="reloc">* Willing to relocate?:</label>
-            <select id="reloc" required>
-                <option value="Yes">Yes</option>
+            <select name="relocate" id="reloc" required>
                 <option value="No">No</option>
+                <option value="Yes">Yes</option>
             </select>
+            <br/>
+            <label htmlFor="driver">* Have Drivers License?:</label>
+            <select name="license" id="driver" required>
+                <option value="No">No</option>
+                <option value="Yes">Yes</option>
+            </select>
+
             <button type="submit">Submit</button>
         </div>
     </form>
